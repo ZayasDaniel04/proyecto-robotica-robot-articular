@@ -203,4 +203,4 @@ function onResize(){const w=area.clientWidth,h=area.clientHeight;renderer.setSiz
 window.addEventListener('resize',onResize);onResize();
 
 function animate(){requestAnimationFrame(animate);renderer.render(scene,camera);}
-camUpdate();syncUI();updateRobot();animate();
+camUpdate();syncUI();updateRobot();animate();   
