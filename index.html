@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Esférico</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">RS</div>
+  <div><h1>Robot Esférico (Control articular) - Zayas Rios Moises Daniel </h1></div>
+  <span class="badge">Robótica - Grupo 2007 · 2026-II</span>
+</header>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="section-title">Control Articular (Sliders)</div>
+      <div class="control-group">
+        <div>
+          <div class="ctrl-label"><span>q₁ — Rotación base</span><span class="val" id="lbl_q1">0.0°</span></div>
+          <input type="range" id="sl_q1" min="-45" max="225" step="0.5" value="0">
+        </div>
+        <div>
+          <div class="ctrl-label"><span>q₂ — Elevación</span><span class="val" id="lbl_q2">0.0°</span></div>
+          <input type="range" id="sl_q2" min="0" max="125" step="0.5" value="0">
+        </div>
+        <div>
+          <div class="ctrl-label"><span>q₃ — Extensión</span><span class="val" id="lbl_q3">20.0 cm</span></div>
+          <input type="range" id="sl_q3" min="0" max="30" step="0.1" value="20">
+        </div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div>
+      <div class="section-title">Posición Exacta</div>
+      <div class="control-group">
+        <div>
+          <div class="ctrl-label"><span>q₁ [°]</span><span style="font-size:11px;color:var(--muted)">Rango establecido: −45 a 225</span></div>
+          <input type="number" id="in_q1" value="0" min="-45" max="225" step="0.5">
+        </div>
+        <div>
+          <div class="ctrl-label"><span>q₂ [°]</span><span style="font-size:11px;color:var(--muted)">Rango establecido: 0 a 125</span></div>
+          <input type="number" id="in_q2" value="0" min="0" max="125" step="0.5">
+        </div>
+        <div>
+          <div class="ctrl-label"><span>q₃ [cm]</span><span style="font-size:11px;color:var(--muted)">Rango establecido: 0 a 30</span></div>
+          <input type="number" id="in_q3" value="20" min="0" max="30" step="0.1">
+        </div>
+        <button class="btn-apply" onclick="applyExact()">Aplicar posición</button>
+        <button class="btn-reset" onclick="resetRobot()">Restablecer inicial</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="canvas-area">
+    <canvas id="threeCanvas"></canvas>
+    <div class="canvas-label"><b>Visualización 3D</b><br>Arrastra para rotar · Scroll para zoom</div>
+
+    <!-- OVERLAY SUPERIOR DERECHO -->
+    <div class="overlay-panel">
+      <div>
+        <div class="section-title">Efector Final (Espacio Cartesiano)</div>
+        <div class="cartesian-grid">
+          <div class="cart-card cx"><div class="axis">X [cm]</div><div class="val" id="cx">0.00</div></div>
+          <div class="cart-card cy"><div class="axis">Y [cm]</div><div class="val" id="cy">0.00</div></div>
+          <div class="cart-card cz"><div class="axis">Z [cm]</div><div class="val" id="cz">50.00</div></div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div>
+        <div class="section-title">Parámetros del Robot</div>
+        <div class="info-box">
+          <strong>l₁</strong> = 50 cm &nbsp;·&nbsp; <strong>Pinza</strong> = 8 cm<br>
+          Cinemática: ⁰T₃ (DH esférico)<br>
+          Efector incluye extensión de pinza<br>
+          <strong>Rangos:</strong> q₁ ∈ [−45°, 225°]<br>
+          q₂ ∈ [0°, 125°] &nbsp; q₃ ∈ [0, 30 cm]
+        </div>
+      </div>
+    </div>
+
+    <div class="axis-legend">
+      <div class="al-item"><div class="al-dot" style="background:#f75f5f"></div><span style="color:var(--muted)">Eje X</span></div>
+      <div class="al-item"><div class="al-dot" style="background:#4fc26f"></div><span style="color:var(--muted)">Eje Y</span></div>
+      <div class="al-item"><div class="al-dot" style="background:#4f8ef7"></div><span style="color:var(--muted)">Eje Z</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2>⚠ Fuera de rango</h2>
+    <p id="modalMsg">Los valores ingresados superan los límites del robot.</p>
+    <button onclick="closeModal()">Entendido</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
